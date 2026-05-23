@@ -1,0 +1,59 @@
+{
+  "info": {
+    "name": "E-Bank API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8000/api" },
+    { "key": "access", "value": "" },
+    { "key": "refresh", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Register Customer",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/register/",
+        "body": { "mode": "raw", "raw": "{\"username\":\"maya\",\"email\":\"maya@example.com\",\"password\":\"CustomerPass123!\",\"first_name\":\"Maya\"}" }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login/",
+        "body": { "mode": "raw", "raw": "{\"username\":\"maya\",\"password\":\"CustomerPass123!\"}" }
+      }
+    },
+    {
+      "name": "Me",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{access}}" }],
+        "url": "{{baseUrl}}/auth/me/"
+      }
+    },
+    {
+      "name": "Deposit",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{access}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/transactions/deposit/",
+        "body": { "mode": "raw", "raw": "{\"amount\":\"1000.00\",\"description\":\"Initial deposit\"}" }
+      }
+    },
+    {
+      "name": "Admin Analytics",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{access}}" }],
+        "url": "{{baseUrl}}/admin/analytics/"
+      }
+    }
+  ]
+}
